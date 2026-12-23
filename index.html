@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>IT в Казахстане: вузы, цены, компании и новости</title>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;700&family=Unbounded:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f3f8fa;--card:#fff;--text:#10262e;--acc:#00718a;--line:#cfe0e6}
+@media(prefers-color-scheme:dark){:root{--bg:#0d1d24;--card:#142a33;--text:#e8f3f6;--acc:#5fd0e6;--line:#2b4a56;color-scheme:dark}}
+body{margin:0;background:var(--bg);color:var(--text);font:17px/1.55 system-ui,sans-serif}
+header,main,footer{max-width:860px;margin:auto;padding:16px}
+h1{font-size:2.2rem;line-height:1.15;margin:24px 0 8px}
+h2{margin-top:40px;border-bottom:3px solid var(--acc);padding-bottom:4px}
+a{color:var(--acc)}
+nav a{display:inline-block;margin:0 14px 6px 0}
+ul{padding:0;list-style:none}
+li{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px;margin:8px 0}
+select{font:inherit;padding:6px}
+html{scroll-behavior:smooth}
+header{background:linear-gradient(135deg,#00586e,#00a3b4);color:#fff;border-radius:0 0 24px 24px;padding:32px 24px}
+header a{color:#fff;background:#ffffff26;padding:6px 14px;border-radius:20px;text-decoration:none;margin:0 6px 8px 0}
+h2{scroll-margin-top:12px}
+details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin:10px 0}
+summary{cursor:pointer;font-weight:600}
+details[open]{border-color:var(--acc)}
+.grid{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));align-items:start}
+.grid details{margin:0}
+summary span{font-size:28px}
+#companies{display:flex;flex-wrap:wrap;gap:8px}
+#companies li{margin:0}
+body{font-family:Manrope,system-ui,sans-serif}
+h1,h2{font-family:Unbounded,system-ui,sans-serif}
+h1{font-size:clamp(2rem,8vw,3.4rem)}
+h2{font-size:1.35rem;border:0;margin-top:56px}
+header{background:radial-gradient(circle at 85% 15%,#ffd34e 0 60px,transparent 61px),linear-gradient(135deg,#005a78,#00a7b5);padding:56px 28px 36px}
+details,li,.test{box-shadow:0 6px 18px #00455a14}
+.test{background:var(--card);border:2px solid var(--acc);border-radius:16px;padding:18px}
+button{font:inherit;cursor:pointer;margin:4px;padding:10px 14px;border-radius:10px;border:1px solid var(--acc);background:transparent;color:var(--text)}
+button:hover,button:focus-visible{background:var(--acc);color:var(--bg)}
+</style>
+</head>
+<body>
+<header>
+<h1>IT в Казахстане</h1>
+<p>Где учиться, сколько это стоит, кем работать и где искать возможности.</p>
+<nav><a href="#uni">Вузы</a><a href="#test">Тест</a><a href="#dir">Направления</a><a href="#opp">Возможности</a><a href="#comp">Компании</a><a href="#schools">Школы</a><a href="#start">С чего начать</a><a href="#faq">Вопросы</a></nav>
+</header>
+<main>
+<h2 id="uni">Университеты и цены</h2>
+<p>Ориентиры за год бакалавриата. Перед поступлением проверь цену на сайте вуза. Гранты распределяются по результатам ЕНТ.</p>
+<label>Город: <select id="city"><option value="">Все</option><option>Астана</option><option>Алматы</option><option>Каскелен</option></select></label>
+<ul id="unis"></ul>
+
+<h2 id="test">Мини-тест: какое направление тебе подойдёт?</h2>
+<div class="test"><p id="q"></p><div id="answers"></div></div>
+
+<h2 id="dir">Направления</h2>
+<div id="dirs"></div>
+
+<h2 id="opp">Возможности</h2>
+<ul>
+<li><b>Tech Orda</b>: ваучер от Astana Hub на обучение в аккредитованных IT-школах для людей 18–45 лет. Приём на 5-й сезон закрылся 7 сентября 2026, следи за следующим на <a href="https://astanahub.com">astanahub.com</a>.</li>
+<li><b>Startup Orda</b>: программа для тех, кто запускает свой стартап.</li>
+<li><b>Astana Hub и региональные IT-хабы</b>: мероприятия, акселераторы, курсы.</li>
+<li><b>Олимпиады и хакатоны</b>: например, ICPC по спортивному программированию.</li>
+</ul>
+
+<h2 id="comp">IT-компании и работодатели</h2>
+<ul id="companies"></ul>
+
+<h2 id="schools">Школы программирования для начинающих</h2>
+<p>Нажми на школу, чтобы прочитать подробности. Цены и наборы проверяй на сайте школы.</p>
+<div class="grid" id="schoolList"></div>
+
+<h2 id="start">С чего начать: путь новичка</h2>
+<details><summary>1. Выбери направление</summary><p>Попробуй по неделе на два-три направления: сделай простую веб-страницу, напиши скрипт на Python, нарисуй экран приложения в Figma. Выбирай то, к чему хочется вернуться.</p></details>
+<details><summary>2. Освой основы</summary><p>Переменные, условия, циклы, функции и списки. Пиши код каждый день хотя бы по 30 минут и повторяй примеры своими руками.</p></details>
+<details><summary>3. Сделай проекты</summary><p>Калькулятор, телеграм-бот, сайт-визитка, простая игра. Каждый проект выкладывай на GitHub и пиши короткое описание: что он делает и как запустить.</p></details>
+<details><summary>4. Найди сообщество</summary><p>Ходи на мероприятия IT-хабов и хакатоны. Там можно найти команду, наставника и первую стажировку.</p></details>
+<details><summary>5. Ищи первую работу</summary><p>Собери резюме на одну страницу, добавь ссылки на проекты и откликайся на стажировки и junior-вакансии. Отказы в начале нормальны: дорабатывай портфолио и пробуй снова.</p></details>
+
+<h2 id="faq">Частые вопросы</h2>
+<details><summary>Нужна ли сильная математика?</summary><p>Для сайтов и приложений хватает школьной базы и логики. Для Data Science и ИИ математики нужно заметно больше.</p></details>
+<details><summary>Вуз или курсы?</summary><p>Вуз даёт диплом и глубокую базу за несколько лет. Курсы быстрее и дешевле, но многое придётся доучивать самому.</p></details>
+<details><summary>Нужен ли английский?</summary><p>Да, хотя бы для чтения документации и сообщений об ошибках. В части вузов, например в AITU, учат на английском.</p></details>
+<details><summary>Какой компьютер нужен?</summary><p>Для старта подойдёт обычный ноутбук с 8 ГБ памяти. Для обучения моделей ИИ можно использовать облачные сервисы.</p></details>
+</main>
+<footer><p>Информация собрана из открытых источников и может меняться.</p></footer>
+<script>
+const UNIS = [
+ ["Astana IT University","Астана","2 500 000 ₸, бакалавриат 3 года","https://astanait.edu.kz"],
+ ["Nazarbayev University","Астана","около 7,5 млн ₸ (данные прошлых лет)","https://nu.edu.kz"],
+ ["ЕНУ им. Гумилёва","Астана","около 1,9 млн ₸","https://enu.kz"],
+ ["МУИТ","Алматы","1 479 000 ₸ за первый курс","https://iitu.edu.kz"],
+ ["КБТУ","Алматы","50 000 ₸ за кредит","https://kbtu.edu.kz"],
+ ["КазНУ им. аль-Фараби","Алматы","1,1–1,5 млн ₸ (источники расходятся)","https://kaznu.kz"],
+ ["Satbayev University","Алматы","до 1,3 млн ₸","https://satbayev.university"],
+ ["SDU University","Каскелен","уточни на сайте","https://sdu.edu.kz"]
+];
+const DIRS = [
+ ["Разработка (backend, frontend, mobile)","создавать сайты и приложения","Python, JavaScript, Java"],
+ ["Data Science и ИИ","анализировать данные и обучать модели","Python, SQL, математика"],
+ ["Кибербезопасность","защищать системы и данные","сети, Linux"],
+ ["DevOps и Cloud","запускать и поддерживать сервисы","Linux, Docker"],
+ ["UX/UI-дизайн","проектировать удобные интерфейсы","Figma"],
+ ["IT-менеджмент","вести продукты и команды","коммуникация, планирование"]
+];
+const COMPANIES = [["Kaspi.kz","https://kaspi.kz"],["Halyk Bank","https://halykbank.kz"],["Freedom Finance","https://ffin.kz"],["Kolesa Group","https://kolesa.group"],["Kcell","https://kcell.kz"],["EPAM Kazakhstan","https://epam.com"],["Yandex Qazaqstan","https://yandex.kz"],["Wolt","https://wolt.com"],["2GIS","https://2gis.kz"]];
+const SCHOOLS = [
+ ["🐻","Cub Education","Программирование для начинающих","условия уточняются","Если только начинаешь, узнай в школе про программу, расписание, цену и пробное занятие.",""],
+ ["☁️","qCloudy Academy","Облачные технологии и ИИ на AWS","395 000 ₸","26 недель онлайн на русском, много практики и два проекта в портфолио. Готовит к сертификатам AWS. Участвует в Tech Orda.","https://astanahub.com/ru/techorda/course/808/"],
+ ["🐍","Dulat Code","Python с нуля","390 000 ₸","Переменные, циклы, функции, структуры данных и свой первый программный продукт. Подходит без опыта.","https://astanahub.com/ru/techorda/course/748/"],
+ ["✨","AY Digital Academy","Vibe Coding: приложения, игры, сайты","500 000 ₸","Создание рабочих прототипов с помощью ИИ-помощников. Есть отбор по тестам.","https://astanahub.com/ru/techorda/course/826/"],
+ ["📊","Alpha Education","Data Science и ИИ","500 000 ₸","Основы программирования на Python и анализ данных.","https://astanahub.com/ru/techorda/course/857/"],
+ ["🚀","nFactorial School","Разработка и ИИ","цена на сайте","Интенсивные программы с упором на собственные проекты.","https://nfactorial.school"],
+ ["🤝","Alem School","Программирование без преподавателей","условия на сайте","Обучение через проекты и взаимную проверку участниками.","https://alem.school"]
+];
+const $ = id => document.getElementById(id);
+const link = (url, text) => `<a href="${url}" target="_blank" rel="noopener">${text}</a>`;
+function unis() {
+  const city = $("city").value;
+  $("unis").innerHTML = UNIS.filter(u => !city || u[1] === city)
+    .map(([n, c, p, url]) => `<li><b>${link(url, n)}</b>, ${c}<br>${p}</li>`).join("");
+}
+$("city").onchange = unis;
+unis();
+$("dirs").innerHTML = DIRS.map(([n, what, learn]) => `<details><summary>${n}</summary><p>Задача: ${what}.</p><p>Что учить: ${learn}.</p></details>`).join("");
+$("companies").innerHTML = COMPANIES.map(([n, u]) => `<li>${link(u, n)}</li>`).join("");
+$("schoolList").innerHTML = SCHOOLS.map(([i, n, t, p, d, u]) => `<details><summary><span>${i}</span> <b>${n}</b><br>${t}</summary><p>${d}</p><p><b>${p}</b></p>${u ? link(u, "Открыть сайт") : ""}</details>`).join("");
+const QUESTIONS = [
+ ["Что тебе интереснее?",[["Создавать то, чем пользуются люди","Разработка"],["Искать закономерности в цифрах","Data Science и ИИ"],["Находить уязвимости","Кибербезопасность"],["Делать красиво и удобно","UX/UI-дизайн"]]],
+ ["Какое задание выберешь?",[["Написать телеграм-бота","Разработка"],["Предсказать цены по таблице","Data Science и ИИ"],["Проверить защиту сайта","Кибербезопасность"],["Нарисовать экран приложения","UX/UI-дизайн"]]],
+ ["Что тебе даётся легче?",[["Логика","Разработка"],["Математика","Data Science и ИИ"],["Внимание к деталям","Кибербезопасность"],["Чувство стиля","UX/UI-дизайн"]]]
+];
+let step = 0, score = {};
+function ask() {
+  const done = step === QUESTIONS.length;
+  const best = Object.keys(score).sort((a, b) => score[b] - score[a])[0];
+  $("q").textContent = done ? `Попробуй начать с этого направления: ${best}.` : `${step + 1}/${QUESTIONS.length}. ${QUESTIONS[step][0]}`;
+  const options = done ? [["Пройти ещё раз"]] : QUESTIONS[step][1];
+  $("answers").replaceChildren(...options.map(([text, dir]) => {
+    const b = document.createElement("button");
+    b.textContent = text;
+    b.onclick = () => {
+      if (done) { step = 0; score = {}; } else { score[dir] = (score[dir] || 0) + 1; step++; }
+      ask();
+    };
+    return b;
+  }));
+}
+ask();
+</script>
+</body>
+</html>
